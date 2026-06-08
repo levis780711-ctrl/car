@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>白皙加橙打卡活動 🍊</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" />
+  
+  <!-- LINE LIFF SDK -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <!-- Header -->
+    <header class="title-container">
+      <h1 class="title">白皙加橙打卡活動 🍊</h1>
+      <p class="subtitle">天天水嫩 C，由內而外亮起來 ✨</p>
+    </header>
+
+    <!-- Greeting block -->
+    <div class="greeting-card">
+      嗨，<span id="displayName" class="greeting-name">讀取中...</span> 👋 今天喝水嫩 C 了嗎？
+    </div>
+
+    <!-- Today Status badges & Progress -->
+    <section class="status-section">
+      <div id="statusBadgeContainer" class="status-badge-container">
+        <span class="pill pill-loading"><span class="pill-spinner"></span>狀態更新中…</span>
+      </div>
+
+      <!-- Progress bar displays after status loads -->
+      <div id="pointInfoSection" style="display: none;">
+        <div class="progress-block" id="progressBlock">
+          <div class="progress-header">
+            <span class="progress-title">早鳥達標進度</span>
+            <span class="progress-count"><span id="progressPoints">0</span> / <span id="progressTarget">28</span> 錠</span>
+          </div>
+          
+          <div class="progress-bar-container">
+            <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+            <div id="milestone-14" class="milestone" style="left: 50%;"></div>
+            <div id="milestone-21" class="milestone" style="left: 75%;"></div>
+            <div id="milestone-28" class="milestone" style="left: 100%;"></div>
+          </div>
+          
+          <div class="milestone-labels">
+            <span>0</span>
+            <span>14</span>
+            <span>21</span>
+            <span>🎁 28 達標</span>
+          </div>
+        </div>
+
+        <!-- Details list -->
+        <div class="stats-list">
+          <div class="stat-item">
+            <span class="stat-name">累積打卡錠數</span>
+            <span class="stat-value" id="totalPoints">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-name">今日打卡進度</span>
+            <span class="stat-value" id="todayCheckinCount">- / 2</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-name">今日伺服器日期</span>
+            <span class="stat-value" id="todayDate">-</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible 1: Rules & Details -->
+    <div class="collapsible-block">
+      <button type="button" class="collapsible-btn" id="btnAnnouncement" onclick="toggleSection('contentAnnouncement', 'btnAnnouncement')" aria-expanded="false">
+        <span>📋 查看完整活動公告</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div id="contentAnnouncement" class="collapsible-content">
+        <p style="text-align: center; margin-bottom: 8px; font-weight: 500; font-size: 11px;">📱 雙指手勢可縮放檢視海報細節</p>
+        <img class="announcement-img" src="announcement.jpg" alt="白皙加橙活動公告海報" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Collapsible 2: Check-in Examples -->
+    <div class="collapsible-block">
+      <button type="button" class="collapsible-btn" id="btnExamples" onclick="toggleSection('contentExamples', 'btnExamples')" aria-expanded="false">
+        <span>📸 合格打卡照片範例</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div id="contentExamples" class="collapsible-content">
+        <div style="margin-bottom: 10px;">
+          <strong>合格標準：發泡飲品 + 產品/包裝同框</strong>
+          <img class="announcement-img" src="2.png" alt="合格打卡照片範例" loading="lazy" />
+          <ul class="rules-list">
+            <li>照片中必須同時出現<strong>已沖泡好的發泡飲</strong>與<strong>發泡錠外包裝</strong>。</li>
+            <li>光線充足、主體清晰，避免过度模糊與反光。</li>
+            <li>每日最多可打卡 2 錠，請上傳兩張不同角度/時間的照片。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- File Input Section -->
+    <section class="upload-field">
+      <label class="field-label" for="imageInput">上傳今日打卡照片</label>
+      <input id="imageInput" class="file-input" type="file" accept="image/jpeg,image/png,image/webp" />
+      
+      <!-- Dropzone -->
+      <div id="dropzone" class="dropzone">
+        <div class="dropzone-icon">📷</div>
+        <p class="dropzone-text">點擊或拖放照片到此區域</p>
+        <p class="dropzone-subtext">支援 JPG / PNG / WEBP，大小上限 5MB</p>
+      </div>
+
+      <!-- Preview wrapper -->
+      <div id="imagePreviewWrap" class="preview-container" style="display: none;">
+        <img id="imagePreview" class="preview-img" alt="打卡照片預覽" />
+        <button type="button" class="preview-overlay-btn" onclick="clearImagePreview()" aria-label="移除照片">✕</button>
+      </div>
+      
+      <!-- Reselect link -->
+      <button type="button" id="reselectLink" class="reselect-btn" style="display: none;" onclick="reselectImage()">
+        ↻ 重新選取照片
+      </button>
+    </section>
+
+    <!-- Checkin Submit Button -->
+    <button type="button" id="checkinButton" class="submit-btn" onclick="onCheckInWithImageClick()" disabled>
+      確認送出
+    </button>
+
+    <!-- Message displays -->
+    <div id="success-msg" class="msg msg-success"></div>
+    <div id="error-msg" class="msg msg-error"></div>
+
+    <!-- Developer Mock Control Panel (only displays when local/mock) -->
+    <div id="mockControlSection" class="collapsible-block" style="display: none; margin-top: 24px; border-top: 1px dashed rgba(255, 77, 139, 0.3); padding-top: 16px;">
+      <h3 style="font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--orange-deep);">🛠️ 本地開發 Mock 控制台</h3>
+      <button type="button" class="reselect-btn" onclick="resetMockData()" style="border-color: var(--orange); color: var(--orange-deep);">
+        清除 Mock 歷史 (重置為 0 錠)
+      </button>
+    </div>
+
+    <!-- Footer Terms -->
+    <footer class="footer">
+      💡 活動期間：5/25 ~ 6/8 集滿 28 錠 (前 30 名) 送 7-11 50元禮券。<br>
+      全期累積達標者再抽女王錠隨身罐！詳情見公告。
+    </footer>
+  </main>
+
+  <!-- Application JS Script -->
+  <script src="app.js"></script>
+</body>
+</html>
