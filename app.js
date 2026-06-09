@@ -1,5 +1,5 @@
 // Configuration
-const LIFF_ID = '2006021989-csZUiw2Q';
+const LIFF_ID = '2007253932-YOi15P5M';
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzxjxhg4wrGh3HbtHXU79bgsSK_TUBZeL0MSkFg81U8p0f31W1D95OzJ4BqXYXH5n-4/exec';
 const REWARD_TARGET = 28;
 const DAILY_CAP = 2;
